@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='13' fill='%23e74c3c'/%3E%3Crect x='11' y='1' width='10' height='4' fill='%237a2d1d'/%3E%3Crect x='11' y='27' width='10' height='4' fill='%237a2d1d'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#2b2118; --paper:#f7ecd7; --paper2:#efe0c3; --accent:#c0392b; --accent2:#e67e22;
+    --teal:#14635d; --gold:#d9a441; --card:#fff8ea; --shadow:0 10px 30px rgba(60,35,10,.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #ffe9bd 0%, transparent 60%),
+      linear-gradient(180deg,#f3dfba 0%, #ecd3a4 45%, #e2c28a 100%);
+    min-height:100vh; overflow-x:hidden;
+  }
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+    background-image:radial-gradient(rgba(120,80,30,.18) 1px, transparent 1.4px);
+    background-size:22px 22px;}
+  #app{max-width:1240px; margin:0 auto; padding:14px 18px 26px; position:relative;}
+  header{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .lantern{width:34px;height:44px;border-radius:50%/42%;position:relative;flex:none;
+    background:radial-gradient(circle at 50% 38%, #ffd98a, #f39c3c 55%, #c0392b 100%);
+    box-shadow:0 0 22px rgba(243,156,60,.75), inset 0 -6px 10px rgba(120,30,10,.45);}
+  .lantern::before,.lantern::after{content:"";position:absolute;left:50%;transform:translateX(-50%);
+    width:14px;height:5px;background:#7a2d1d;border-radius:2px;}
+  .lantern::before{top:-4px}.lantern::after{bottom:-4px}
+  h1{font-family:Georgia,"Times New Roman",serif; font-size:34px; letter-spacing:.5px; color:#5a2d12;}
+  h1 .amp{color:var(--accent);}
+  .tagline{font-size:13.5px; color:#7a5a33; margin-top:2px;}
+  .spacer{flex:1}
+  .pill{background:var(--card); border:1.5px solid #d8bd8a; border-radius:999px; padding:6px 14px;
+    font-size:13px; font-weight:600; box-shadow:0 2px 6px rgba(90,50,10,.15);}
+  .pill b{color:var(--accent);}
+  button{font:inherit; cursor:pointer; border:none; border-radius:10px; padding:9px 16px;
+    font-weight:700; font-size:14px; transition:transform .08s, box-shadow .15s, background .15s;}
+  button:active{transform:translateY(1px) scale(.98);}
+  button:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+  .btn-primary{background:linear-gradient(180deg,#d94f3d,#b93224); color:#fff7e8;
+    box-shadow:0 4px 12px rgba(185,50,36,.4);}
+  .btn-primary:hover{filter:brightness(1.07);}
+  .btn-ghost{background:var(--card); color:#6b4423; border:1.5px solid #d8bd8a;}
+  .btn-ghost:hover{background:#fff2d8;}
+  .btn-ghost.on{background:var(--teal); color:#eafffa; border-color:var(--teal);}
+  button:disabled{opacity:.45; cursor:not-allowed;}
+
+  /* ---------- cover / level select ---------- */
+  #cover{margin-top:16px;}
+  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:18px; align-items:stretch;}
+  .hero-art{background:var(--card); border:2px solid #d8bd8a; border-radius:18px; padding:12px;
+    box-shadow:var(--shadow);}
+  .hero-art canvas{width:100%; height:auto; display:block; border-radius:12px;}
+  .hero-copy{background:rgba(255,248,234,.85); border:2px solid #d8bd8a; border-radius:18px;
+    padding:20px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px;}
+  .hero-copy h2{font-family:Georgia,serif; font-size:25px; color:#5a2d12; line-height:1.25;}
+  .hero-copy p{font-size:14.5px; line-height:1.55; color:#5d4526;}
+  .rules{display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;}
+  .rules div{background:#fdf3dc; border:1px dashed #d8bd8a; border-radius:10px; padding:8px 10px;}
+  .rules b{color:var(--accent);}
+  #levelGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px;}
+  .level-card{background:var(--card); border:2px solid #d8bd8a; border-radius:16px; padding:10px;
+    text-align:left; box-shadow:0 4px 14px rgba(90,50,10,.15); position:relative; width:100%;}
+  .level-card:hover:not(:disabled){transform:translateY(-3px); box-shadow:0 10px 22px rgba(90,50,10,.25);}
+  .level-card canvas{width:100%; height:auto; display:block; border-radius:10px;}
+  .level-card .lname{font-family:Georgia,serif; font-size:16.5px; font-weight:700; color:#5a2d12; margin-top:8px;}
+  .level-card .lmeta{font-size:12.5px; color:#8a6a3e; margin-top:2px; display:flex; justify-content:space-between;}
+  .stars{color:var(--gold); font-size:15px; letter-spacing:2px;}
+  .stars .off{color:#dcc9a0;}
+  .lock{position:absolute; inset:0; background:rgba(60,40,15,.45); border-radius:16px;
+    display:flex; align-items:center; justify-content:center; color:#ffeecb; font-size:15px; font-weight:700;}
+
+  /* ---------- play ---------- */
+  #play{display:none; margin-top:12px;}
+  #hud{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  #hud .title{font-family:Georgia,serif; font-size:22px; font-weight:700; color:#5a2d12; margin-right:4px;}
+  .hud-stat{background:var(--card); border:1.5px solid #d8bd8a; border-radius:12px; padding:6px 13px;
+    font-size:13px; font-weight:600; min-width:96px; text-align:center;}
+  .hud-stat .v{display:block; font-size:19px; font-weight:800; color:#5a2d12; font-variant-numeric:tabular-nums;}
+  .hud-stat.warn .v{color:var(--accent);}
+  #comboStat .v{color:var(--accent2);}
+  #progressWrap{flex:1; min-width:140px;}
+  #progressBar{height:12px; background:#e8d5ae; border-radius:999px; overflow:hidden; border:1px solid #d8bd8a;}
+  #progressFill{height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,#e67e22,#d9a441,#7fb069); transition:width .35s ease;}
+  #foundDots{display:flex; gap:5px; margin-top:5px; justify-content:center;}
+  .dot{width:13px;height:13px;border-radius:50%;border:2px solid #c9a45c;background:#fff8ea;transition:all .25s;}
+  .dot.found{background:var(--accent); border-color:#8e2418; box-shadow:0 0 8px rgba(192,57,43,.6);}
+  #boards{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .board-wrap{background:var(--card); border:2px solid #d8bd8a; border-radius:16px; padding:10px;
+    box-shadow:var(--shadow); position:relative;}
+  .board-wrap .blabel{position:absolute; top:18px; left:18px; z-index:3; background:rgba(43,33,24,.72);
+    color:#ffeecb; font-size:12px; font-weight:700; letter-spacing:1.5px; padding:3px 10px; border-radius:999px;}
+  .board{position:relative; border-radius:11px; overflow:hidden; line-height:0;}
+  .board canvas.scene{width:100%; height:auto; display:block; cursor:crosshair; touch-action:manipulation;}
+  .board canvas.fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  .board.shake{animation:shake .32s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+  #lens{position:fixed; width:190px; height:190px; border-radius:50%; pointer-events:none; z-index:40;
+    border:4px solid #7a4a21; box-shadow:0 12px 30px rgba(0,0,0,.4), inset 0 0 0 2px #ffe9bd;
+    display:none; background:#fff;}
+  #statusLine{margin-top:10px; text-align:center; font-size:15px; font-weight:600; color:#6b4423; min-height:22px;}
+  #statusLine .good{color:var(--teal);} #statusLine .bad{color:var(--accent);}
+  #toolbar{display:flex; gap:10px; justify-content:center; margin-top:8px; flex-wrap:wrap;}
+  .kbd-hint{text-align:center; font-size:12px; color:#97794a; margin-top:8px;}
+  kbd{background:#fff8ea; border:1px solid #d8bd8a; border-bottom-width:2.5px; border-radius:5px; padding:0 6px; font-family:inherit;}
+
+  /* ---------- modal ---------- */
+  .overlay{position:fixed; inset:0; background:rgba(43,28,10,.55); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:60; padding:18px;}
+  .overlay.open{display:flex;}
+  .modal{background:linear-gradient(180deg,#fffaf0,#fdeed3); border:2.5px solid #d8bd8a; border-radius:20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.4); max-width:560px; width:100%; padding:26px 30px; text-align:center;
+    animation:pop .28s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes pop{from{transform:scale(.88) translateY(14px); opacity:0} to{transform:none; opacity:1}}
+  .modal h2{font-family:Georgia,serif; font-size:29px; color:#5a2d12;}
+  .big-stars{font-size:46px; letter-spacing:8px; color:var(--gold); text-shadow:0 3px 8px rgba(217,164,65,.5); margin:6px 0;}
+  .big-stars .off{color:#e3d2ab; text-shadow:none;}
+  .score-table{margin:14px auto; border-collapse:collapse; font-size:15px; min-width:320px;}
+  .score-table td{padding:6px 14px; border-bottom:1px dashed #e0c896; text-align:left;}
+  .score-table td:last-child{text-align:right; font-weight:800; font-variant-numeric:tabular-nums;}
+  .score-table tr.total td{border-bottom:none; border-top:2px solid #d8bd8a; font-size:18px; color:var(--accent);}
+  .modal .row{display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;}
+  .modal p{font-size:14.5px; line-height:1.6; color:#5d4526; text-align:left;}
+  .modal p + p{margin-top:8px;}
+  #reportRows{max-height:300px; overflow:auto; margin-top:10px;}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;} #levelGrid{grid-template-columns:repeat(2,1fr);}
+    #boards{grid-template-columns:1fr;} h1{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="lantern" aria-hidden="true"></div>
+    <div>
+      <h1>Twin <span class="amp">Lanterns</span></h1>
+      <div class="tagline">Two pictures, one truth — find every difference before the lanterns dim.</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" id="totalPill">Campaign score <b>0</b></div>
+    <button class="btn-ghost" id="muteBtn" aria-label="Toggle sound">🔊 Sound</button>
+    <button class="btn-ghost" id="helpBtn">? How to play</button>
+  </header>
+
+  <!-- cover / level select -->
+  <section id="cover">
+    <div class="hero">
+      <div class="hero-art"><canvas id="heroCanvas" width="1120" height="840"></canvas></div>
+      <div class="hero-copy">
+        <h2>Eight hand-drawn scenes.<br>Sixty-five little lies.</h2>
+        <p>Each scene is painted twice — almost. A lantern changes colour, a cat slips away,
+           the clock tells a different hour. Click either picture where they disagree.</p>
+        <div class="rules">
+          <div><b>+100</b> per find, combo bonus up to <b>+50</b></div>
+          <div>Wrong click: <b>−25</b> pts &amp; <b>−5s</b></div>
+          <div><b>3 hints</b> per scene, 20s cooldown</div>
+          <div>Finish fast for up to <b>★★★</b> per scene</div>
+        </div>
+        <button class="btn-primary" id="continueBtn" style="font-size:17px; padding:13px;">▶ Start — Scene 1</button>
+        <button class="btn-ghost" id="reportBtn">🏮 Campaign report card</button>
+      </div>
+    </div>
+    <div id="levelGrid" role="list"></div>
+  </section>
+
+  <!-- play -->
+  <section id="play">
+    <div id="hud">
+      <div class="title" id="levelTitle">Scene</div>
+      <div class="hud-stat" id="timeStat">Time left<span class="v" id="timeVal">3:00</span></div>
+      <div class="hud-stat">Score<span class="v" id="scoreVal">0</span></div>
+      <div class="hud-stat" id="comboStat">Combo<span class="v" id="comboVal">×0</span></div>
+      <div id="progressWrap">
+        <div id="progressBar"><div id="progressFill"></div></div>
+        <div id="foundDots"></div>
+      </div>
+      <div class="hud-stat">Found<span class="v" id="foundVal">0 / 5</span></div>
+    </div>
+    <div id="boards">
+      <div class="board-wrap"><span class="blabel">LEFT</span>
+        <div class="board" id="boardL"><canvas class="scene" id="sceneL" width="1120" height="840"></canvas><canvas class="fx" id="fxL" width="1120" height="840"></canvas></div>
+      </div>
+      <div class="board-wrap"><span class="blabel">RIGHT</span>
+        <div class="board" id="boardR"><canvas class="scene" id="sceneR" width="1120" height="840"></canvas><canvas class="fx" id="fxR" width="1120" height="840"></canvas></div>
+      </div>
+    </div>
+    <div id="statusLine" aria-live="polite">Click a spot where the two pictures disagree.</div>
+    <div id="toolbar">
+      <button class="btn-primary" id="hintBtn">💡 Hint (3)</button>
+      <button class="btn-ghost" id="lensBtn">🔍 Magnifier</button>
+      <button class="btn-ghost" id="pauseBtn">⏸ Pause</button>
+      <button class="btn-ghost" id="restartBtn">↺ Restart</button>
+      <button class="btn-ghost" id="quitBtn">⌂ Scenes</button>
+    </div>
+    <div class="kbd-hint"><kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>Esc</kbd> back to scenes</div>
+  </section>
+</div>
+
+<canvas id="lens" width="380" height="380"></canvas>
+
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="resultTitle">Scene complete!</h2>
+    <div class="big-stars" id="resultStars">★★★</div>
+    <table class="score-table" id="resultTable"></table>
+    <div class="row">
+      <button class="btn-ghost" id="resultReplay">↺ Replay</button>
+      <button class="btn-ghost" id="resultHome">⌂ Scenes</button>
+      <button class="btn-primary" id="resultNext">Next scene ▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="helpOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>How to play</h2>
+    <p>Two versions of the same scene sit side by side. They differ in a handful of small
+       ways — a colour, a missing object, a moved sign, a changed number. Click either
+       picture exactly where they disagree to ring the difference.</p>
+    <p><b>Scoring:</b> +100 per find, plus a combo bonus that grows while you keep finding
+       without a mistake. A wrong click costs 25 points and 5 seconds. Leftover time and
+       unused hints convert to bonus points at the end.</p>
+    <p><b>Tools:</b> three hints per scene (the lantern glow pulses around a remaining
+       difference) and a magnifier lens for close inspection. Later scenes hide smaller,
+       sneakier differences — check signs, clocks, patterns and reflections.</p>
+    <p>Clear a scene to unlock the next. Earn up to three stars per scene; your best
+       score, stars and fastest time are kept on this device.</p>
+    <div class="row"><button class="btn-primary" id="helpClose">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="reportOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>🏮 Campaign report</h2>
+    <div id="reportRows"></div>
+    <div class="row">
+      <button class="btn-ghost" id="reportReset">Reset progress</button>
+      <button class="btn-primary" id="reportClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>⏸ Paused</h2>
+    <p style="text-align:center">The lanterns wait. No peeking — the pictures are hidden.</p>
+    <div class="row">
+      <button class="btn-ghost" id="pauseHome">⌂ Scenes</button>
+      <button class="btn-primary" id="pauseResume">▶ Resume</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
