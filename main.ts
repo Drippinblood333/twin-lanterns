@@ -1,3 +1,12 @@
+// Twin Lanterns — a spot-the-difference game built for make.fun best-game-01.
+// Two near-identical lantern-lit scenes sit side by side; find every hidden
+// difference before moving on. The campaign has 8 levels with 65 differences
+// in total, growing subtler as the lanterns, stalls, and shadows multiply.
+// To play locally, run `node serve.ts` in this directory and open the page
+// it serves in a desktop browser — everything works offline, no libraries.
+// To hand in, run this file (node main.ts); it copies game/ and screenshots/
+// to the output directory and writes dossier.json for the judge to read.
+// Authored for @blood-drippin; good luck spotting the last few differences.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
