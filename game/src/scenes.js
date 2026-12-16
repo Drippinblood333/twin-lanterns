@@ -912,6 +912,280 @@ function drawObservatory(g, v) {
   g.fillStyle = beam; g.fill();
 }
 
+// ============================ SCENE 9 · MAPLE STATION ============================
+function drawStation(g, v) {
+  rect(g, 0, 0, W, H, grad(g, 0, 0, 0, H, [[0, '#a8d8f0'], [0.55, '#f2e2b6'], [1, '#f7c98b']]));
+  circ(g, 492, 58, 30, '#ffd66e'); circ(g, 492, 58, 42, 'rgba(255,214,110,.35)');
+  cloud(g, 110, 52, 0.9); cloud(g, 330, 38, 0.7);
+  // distant hills
+  tri(g, -20, 210, 130, 96, 280, 210, '#8fb573'); tri(g, 190, 210, 360, 84, 540, 210, '#7aa763');
+  tri(g, 330, 108, 360, 84, 392, 108, '#ffffff');
+  tree(g, 42, 238, 0.8, '#4e7d46'); tree(g, 528, 244, 0.7, '#5d8a4f');
+  // station building
+  rect(g, 92, 150, 250, 128, '#f3e2c2'); rect(g, 92, 150, 250, 10, '#d9b77c');
+  tri(g, 76, 152, 217, 92, 358, 152, '#8e3b2f'); roofTiles(g, 96, 146, 242, '#74301f');
+  rect(g, 206, 76, 22, 34, '#a0522d'); // chimney
+  if (!v) { ell(g, 224, 62, 13, 9, 'rgba(255,255,255,.85)'); ell(g, 240, 48, 17, 11, 'rgba(255,255,255,.7)'); }
+  else { ell(g, 224, 62, 13, 9, 'rgba(255,255,255,.85)'); }
+  // sign (diff: spelling)
+  rr(g, 132, 104, 170, 30, 6); g.fillStyle = '#5a3d22'; g.fill();
+  text(g, v ? 'MAPLE STATOIN' : 'MAPLE STATION', 217, 120, 17, '#ffe9bd');
+  // clock (diff: time)
+  circ(g, 140, 186, 24, '#fff8ea'); g.strokeStyle = '#5a3d22'; g.lineWidth = 4;
+  g.beginPath(); g.arc(140, 186, 24, 0, 7); g.stroke();
+  const ha = v ? 2.2 : -0.9, ma = v ? 0.6 : 2.4;
+  line(g, 140, 186, 140 + Math.sin(ha) * 13, 186 - Math.cos(ha) * 13, '#2b2118', 3.5);
+  line(g, 140, 186, 140 + Math.sin(ma) * 18, 186 - Math.cos(ma) * 18, '#2b2118', 2.5);
+  circ(g, 140, 186, 3, '#c0392b');
+  windowPane(g, 196, 168, 44, 52, true); windowPane(g, 272, 168, 44, 52, false);
+  rect(g, 196, 232, 44, 46, '#7a4a21'); circ(g, 232, 256, 3.5, '#ffd66e');
+  // poster (diff: price)
+  rr(g, 292, 226, 40, 48, 4); g.fillStyle = '#fdf3dc'; g.fill();
+  g.strokeStyle = '#c9a45c'; g.lineWidth = 2; g.stroke();
+  text(g, 'DAY', 312, 238, 11, '#8e3b2f'); text(g, 'TRIP', 312, 250, 11, '#8e3b2f');
+  text(g, v ? '$8' : '$5', 312, 264, 14, '#14635d');
+  // platform + tracks
+  rect(g, 0, 278, W, 34, '#cbb490'); rect(g, 0, 278, W, 6, '#a98f63');
+  rect(g, 0, 348, W, 72, '#8a7355');
+  for (let x = 6; x < W; x += 34) rect(g, x, 372, 22, 8, '#6b5136');
+  line(g, 0, 368, W, 368, '#d9d9d9', 4); line(g, 0, 388, W, 388, '#d9d9d9', 4);
+  // train
+  rr(g, 356, 252, 188, 84, 14); g.fillStyle = '#14635d'; g.fill();
+  rect(g, 356, 316, 188, 20, '#0e4a45'); rect(g, 356, 252, 188, 12, '#d9a441');
+  for (let i = 0; i < 4; i++) {
+    const lit = i === 1 ? !v : i % 2 === 0; // diff: middle window dark
+    windowPane(g, 372 + i * 44, 274, 32, 34, lit);
+  }
+  circ(g, 392, 344, 15, '#2b2118'); circ(g, 392, 344, 6, '#9a9a9a');
+  circ(g, 508, 344, 15, '#2b2118'); circ(g, 508, 344, 6, '#9a9a9a');
+  lantern(g, 352, 238, 11, '#e74c3c');
+  // signal (diff: colour)
+  rect(g, 508, 168, 7, 86, '#5a3d22'); rr(g, 496, 138, 32, 44, 8); g.fillStyle = '#2b2118'; g.fill();
+  circ(g, 512, 150, 8, v ? '#e74c3c' : '#5a2d25'); circ(g, 512, 168, 8, v ? '#274d2d' : '#27ae60');
+  // bench, cat (diff: turned), suitcases (diff: one gone)
+  rect(g, 404, 330, 92, 8, '#7a4a21'); rect(g, 410, 338, 8, 22, '#5a3d22'); rect(g, 480, 338, 8, 22, '#5a3d22');
+  cat(g, 452, 318, 0.72, '#e67e22', v ? -1 : 1);
+  rr(g, 52, 322, 42, 34, 6); g.fillStyle = '#8e3b2f'; g.fill(); rect(g, 68, 312, 12, 12, '#5a3d22');
+  if (!v) { rr(g, 102, 332, 34, 26, 5); g.fillStyle = '#14635d'; g.fill(); rect(g, 114, 324, 10, 10, '#5a3d22'); }
+  // birds
+  const bird = (x, y) => { g.strokeStyle = '#4a3a28'; g.lineWidth = 2.2; g.beginPath();
+    g.arc(x - 7, y, 7, Math.PI * 1.15, Math.PI * 1.9); g.stroke();
+    g.beginPath(); g.arc(x + 7, y, 7, Math.PI * 1.1, Math.PI * 1.85); g.stroke(); };
+  bird(404, 74); bird(448, 96); if (!v) bird(368, 52);
+}
+
+// ============================ SCENE 10 · THE AQUARIUM ============================
+function drawAquarium(g, v) {
+  rect(g, 0, 0, W, H, grad(g, 0, 0, 0, H, [[0, '#7fd4e8'], [0.5, '#2e8fb8'], [1, '#14557e']]));
+  // light rays
+  g.fillStyle = 'rgba(255,255,255,.13)';
+  for (const x of [70, 210, 360, 470]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 42, 0);
+    g.lineTo(x + 96, H); g.lineTo(x + 6, H); g.closePath(); g.fill(); }
+  const R = rng(77);
+  for (let i = 0; i < 46; i++) circ(g, R() * W, R() * 330, 1.6 + R() * 2.4, 'rgba(255,255,255,.5)');
+  // sand + rocks
+  ell(g, 280, 452, 360, 62, '#eed9a4');
+  ell(g, 86, 392, 66, 26, '#8d99a6'); ell(g, 486, 398, 78, 30, '#7c8a99'); ell(g, 300, 410, 52, 18, '#9fb0bd');
+  // seaweed
+  const weed = (x, h, c) => { g.strokeStyle = c; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x, 420); g.quadraticCurveTo(x - 16, 420 - h * 0.55, x + 8, 420 - h); g.stroke(); };
+  weed(40, 120, '#1e8a5a'); weed(62, 88, '#27ae60'); weed(522, 132, '#1e8a5a'); weed(498, 92, '#2ecc71');
+  // coral (diff: colour of left coral)
+  const coral = (x, y, c) => { g.strokeStyle = c; g.lineWidth = 8; g.lineCap = 'round';
+    for (const [dx, dy] of [[-22, -34], [0, -48], [22, -30], [-10, -22], [12, -20]]) {
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + dx * 0.4, y + dy * 0.6, x + dx, y + dy); g.stroke();
+      circ(g, x + dx, y + dy, 5, c); } };
+  coral(112, 404, v ? '#9b59b6' : '#ff7f6b'); coral(452, 410, '#ff9f43');
+  // treasure chest (diff: lid open with gold / shut)
+  rr(g, 238, 368, 84, 44, 6); g.fillStyle = '#7a4a21'; g.fill();
+  rect(g, 238, 384, 84, 7, '#5a3d22'); rect(g, 272, 368, 16, 44, '#d9a441');
+  circ(g, 280, 392, 7, '#ffd66e');
+  if (!v) { g.save(); g.translate(238, 368); g.rotate(-0.62); rr(g, 0, -20, 84, 22, 8);
+    g.fillStyle = '#8e5a2b'; g.fill(); g.restore();
+    for (const [x, y] of [[252, 362], [276, 354], [300, 362], [264, 368], [290, 368]]) circ(g, x, y, 8, '#ffd66e'); }
+  else { rr(g, 238, 346, 84, 24, 10); g.fillStyle = '#8e5a2b'; g.fill(); rect(g, 272, 346, 16, 24, '#d9a441'); }
+  // starfish (diff: one missing)
+  const star = (x, y, r, c) => { g.fillStyle = c; g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r * 0.45 : r;
+      const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.closePath(); g.fill(); };
+  star(168, 398, 17, '#ff9f43'); if (!v) star(392, 404, 14, '#e77fa2'); star(70, 352, 11, '#f6d365');
+  // big striped fish (diff: stripe colour)
+  const fish = (x, y, s, body, stripe, flip = 1) => { g.save(); g.translate(x, y); g.scale(flip * s, s);
+    ell(g, 0, 0, 34, 20, body); tri(g, -30, 0, -52, -18, -52, 18, stripe);
+    g.fillStyle = stripe; for (const dx of [-14, 2, 16]) { g.beginPath();
+      g.ellipse(dx, 0, 6, 19 - Math.abs(dx) * 0.35, 0, 0, 7); g.fill(); }
+    circ(g, 22, -5, 4, '#123'); circ(g, 23.5, -6.5, 1.4, '#fff');
+    ell(g, -2, 12, 10, 5, stripe); g.restore(); };
+  fish(150, 150, 1.15, '#ffb84d', v ? '#14635d' : '#e74c3c');
+  fish(430, 110, 0.8, '#4d96ff', '#ffe9bd', -1);
+  fish(478, 210, 0.62, '#e77fa2', '#fff', -1);
+  fish(96, 252, 0.66, '#2ecc71', '#14557e');
+  // turtle (diff: shell spots)
+  ell(g, 316, 196, 46, 30, '#3d9970'); ell(g, 316, 190, 36, 22, '#2e7d5b');
+  if (!v) for (const [x, y] of [[296, 182], [322, 176], [340, 192], [308, 200]]) circ(g, x, y, 6, '#f6d365');
+  circ(g, 368, 186, 13, '#57b98a'); circ(g, 372, 182, 2.6, '#123');
+  ell(g, 286, 222, 16, 8, '#57b98a'); ell(g, 348, 222, 16, 8, '#57b98a');
+  // jellyfish (diff: one missing)
+  const jelly = (x, y, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, 20, Math.PI, 0); g.fill();
+    g.strokeStyle = c; g.lineWidth = 3.4; g.lineCap = 'round';
+    for (const dx of [-14, -5, 5, 14]) { g.beginPath(); g.moveTo(x + dx, y + 2);
+      g.quadraticCurveTo(x + dx - 6, y + 24, x + dx + 3, y + 44); g.stroke(); }
+    circ(g, x - 6, y - 8, 2.4, 'rgba(18,40,60,.65)'); circ(g, x + 6, y - 8, 2.4, 'rgba(18,40,60,.65)'); };
+  jelly(252, 76, 'rgba(231,127,162,.9)'); if (!v) jelly(356, 58, 'rgba(155,89,182,.85)');
+  // bubble column from chest (diff: stops)
+  if (!v) for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.8;
+    g.beginPath(); g.arc(280 + (i % 2 ? 9 : -8), 330 - i * 30, 5 + i, 0, 7); g.stroke(); }
+  // plaque
+  rr(g, 196, 14, 168, 30, 8); g.fillStyle = 'rgba(10,50,80,.72)'; g.fill();
+  text(g, v ? 'REEF · 9 SPECIES' : 'REEF · 8 SPECIES', 280, 30, 14, '#dff6ff');
+}
+
+// ============================ SCENE 11 · LAKESIDE CAMP ============================
+function drawCamp(g, v) {
+  rect(g, 0, 0, W, H, grad(g, 0, 0, 0, H, [[0, '#101c3f'], [0.6, '#27406e'], [1, '#3a5a7d']]));
+  const R = rng(41);
+  for (let i = 0; i < 90; i++) circ(g, R() * W, R() * 240, R() * 1.7 + 0.5, 'rgba(255,255,255,.85)');
+  // moon (diff: crescent / full)
+  circ(g, 482, 62, 27, '#f7ead0');
+  if (!v) circ(g, 496, 54, 23, '#16264d');
+  else { circ(g, 472, 56, 5, '#e2d2ae'); circ(g, 490, 72, 4, '#e2d2ae'); }
+  tri(g, -30, 262, 150, 118, 330, 262, '#1d3350'); tri(g, 240, 262, 420, 132, 600, 262, '#243d5e');
+  tri(g, 128, 140, 150, 118, 174, 140, '#dfeaf5'); tri(g, 400, 152, 420, 132, 442, 152, '#dfeaf5');
+  // pines
+  const pine = (x, y, s) => { rect(g, x - 4 * s, y - 26 * s, 8 * s, 26 * s, '#4a3220');
+    for (let i = 0; i < 3; i++) tri(g, x - (34 - i * 8) * s, y - (18 + i * 26) * s,
+      x, y - (66 + i * 26) * s, x + (34 - i * 8) * s, y - (18 + i * 26) * s, i % 2 ? '#1e4d3a' : '#256048'); };
+  pine(44, 300, 1.15); pine(104, 286, 0.85); pine(512, 296, 1.05); pine(462, 280, 0.75); pine(150, 272, 0.6);
+  // owl on branch (diff: eyes shut)
+  line(g, 60, 196, 128, 182, '#4a3220', 7);
+  ell(g, 96, 164, 17, 22, '#8a6a4a'); circ(g, 96, 146, 15, '#a07c55');
+  tri(g, 84, 136, 88, 124, 94, 134, '#8a6a4a'); tri(g, 98, 134, 105, 124, 108, 136, '#8a6a4a');
+  if (!v) { circ(g, 90, 146, 5, '#ffe9bd'); circ(g, 102, 146, 5, '#ffe9bd');
+    circ(g, 90, 146, 2.4, '#222'); circ(g, 102, 146, 2.4, '#222'); }
+  else { line(g, 85, 146, 95, 146, '#2b2118', 2.6); line(g, 97, 146, 107, 146, '#2b2118', 2.6); }
+  tri(g, 92, 152, 100, 152, 96, 158, '#e67e22');
+  // ground + lake
+  rect(g, 0, 292, W, 128, '#1c3a34');
+  ell(g, 420, 386, 168, 40, '#2e6b8f'); ell(g, 420, 380, 150, 30, '#3a86ad');
+  if (!v) { ell(g, 482, 372, 20, 6, 'rgba(247,234,208,.75)'); ell(g, 482, 386, 13, 4, 'rgba(247,234,208,.5)'); }
+  // canoe (diff: colour)
+  g.fillStyle = v ? '#c0392b' : '#b9772e'; g.beginPath();
+  g.moveTo(330, 372); g.quadraticCurveTo(420, 404, 512, 372); g.quadraticCurveTo(420, 388, 330, 372);
+  g.fill(); rect(g, 396, 368, 48, 7, '#7a4a21');
+  line(g, 452, 366, 486, 338, '#7a4a21', 5); ell(g, 490, 334, 8, 13, '#d9a441');
+  // tent (diff: door glowing open / shut)
+  tri(g, 150, 348, 238, 238, 326, 348, '#d96f32');
+  tri(g, 238, 238, 326, 348, 282, 348, '#b95524');
+  line(g, 150, 348, 238, 238, '#8e3b2f', 4); line(g, 238, 238, 326, 348, '#8e3b2f', 4);
+  if (!v) { tri(g, 214, 348, 238, 282, 262, 348, '#ffd66e');
+    const gr = g.createRadialGradient(238, 330, 4, 238, 330, 86);
+    gr.addColorStop(0, 'rgba(255,205,110,.5)'); gr.addColorStop(1, 'rgba(255,205,110,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(238, 330, 86, 0, 7); g.fill(); }
+  else tri(g, 214, 348, 238, 282, 262, 348, '#7a3a1e');
+  line(g, 238, 238, 238, 224, '#d9d9d9', 3); tri(g, 238, 224, 262, 230, 238, 237, '#e74c3c');
+  // campfire + logs + marshmallow
+  ell(g, 140, 384, 44, 13, '#3a2c20');
+  for (const a of [-0.5, 0.1, 0.6]) { g.save(); g.translate(140, 378); g.rotate(a);
+    rr(g, -34, -6, 68, 12, 6); g.fillStyle = '#6b4423'; g.fill(); g.restore(); }
+  tri(g, 118, 382, 140, 322, 162, 382, '#e67e22'); tri(g, 128, 382, 140, 340, 152, 382, '#f6d365');
+  tri(g, 134, 382, 140, 356, 146, 382, '#fff3d6');
+  const gr2 = g.createRadialGradient(140, 366, 4, 140, 366, 92);
+  gr2.addColorStop(0, 'rgba(255,170,80,.45)'); gr2.addColorStop(1, 'rgba(255,170,80,0)');
+  g.fillStyle = gr2; g.beginPath(); g.arc(140, 366, 92, 0, 7); g.fill();
+  line(g, 196, 396, 156, 352, '#8a6a4a', 3.4);
+  if (!v) { rr(g, 146, 338, 17, 15, 6); g.fillStyle = '#fff8ea'; g.fill(); }
+  // backpack (diff: colour), mug
+  rr(g, 330, 330, 38, 46, 12); g.fillStyle = v ? '#4d96ff' : '#27ae60'; g.fill();
+  rr(g, 338, 350, 22, 18, 6); g.fillStyle = 'rgba(0,0,0,.22)'; g.fill();
+  rect(g, 88, 398, 18, 14, '#c0392b'); g.strokeStyle = '#c0392b'; g.lineWidth = 3;
+  g.beginPath(); g.arc(109, 405, 6, -1.2, 1.2); g.stroke();
+  // deer silhouette (diff: antlers)
+  g.fillStyle = '#0f2038'; ell(g, 392, 272, 30, 17, '#0f2038');
+  line(g, 416, 264, 432, 240, '#0f2038', 11); ell(g, 438, 236, 13, 8, '#0f2038');
+  for (const dx of [-20, -8, 14, 24]) line(g, 392 + dx, 284, 392 + dx, 308, '#0f2038', 6);
+  line(g, 364, 262, 352, 248, '#0f2038', 7);
+  if (!v) { g.strokeStyle = '#0f2038'; g.lineWidth = 3.4; g.lineCap = 'round';
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(434, 230);
+      g.quadraticCurveTo(434 + s * 12, 208, 434 + s * 20, 196); g.stroke();
+      line(g, 434 + s * 9, 214, 434 + s * 20, 208, '#0f2038', 3);
+      line(g, 434 + s * 15, 204, 434 + s * 26, 200, '#0f2038', 3); } }
+  // fireflies (same in both pictures — a decoy sparkle)
+  const flies = [[210, 300], [300, 322], [84, 316], [366, 330], [262, 286], [470, 318]];
+  flies.forEach(([x, y]) => {
+    circ(g, x, y, 7, 'rgba(246,211,101,.35)'); circ(g, x, y, 2.6, '#f6d365'); });
+}
+
+// ============================ SCENE 12 · LANTERN FESTIVAL ============================
+function drawFestival(g, v) {
+  rect(g, 0, 0, W, H, grad(g, 0, 0, 0, H, [[0, '#2b1b4d'], [0.55, '#6d2a5e'], [1, '#c65b4e']]));
+  const R = rng(99);
+  for (let i = 0; i < 70; i++) circ(g, R() * W, R() * 200, R() * 1.5 + 0.5, 'rgba(255,255,255,.8)');
+  circ(g, 70, 56, 24, '#f7ead0'); circ(g, 62, 50, 4.5, '#e2d2ae');
+  // fireworks (diff: big burst colour)
+  const burst = (x, y, r, c) => { g.strokeStyle = c; g.lineWidth = 3; g.lineCap = 'round';
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2;
+      line(g, x + Math.cos(a) * r * 0.35, y + Math.sin(a) * r * 0.35,
+        x + Math.cos(a) * r, y + Math.sin(a) * r, c, 3);
+      circ(g, x + Math.cos(a) * r, y + Math.sin(a) * r, 3, c); }
+    circ(g, x, y, 5, '#fff3d6'); };
+  burst(392, 84, 52, v ? '#2ecc71' : '#f6d365'); burst(512, 150, 34, '#e77fa2'); burst(196, 66, 30, '#4d96ff');
+  // pagoda
+  const tier = (x, y, w) => { rect(g, x - w / 2 + 12, y, w - 24, 34, '#7a2d3a');
+    tri(g, x - w / 2, y + 4, x, y - 20, x + w / 2, y + 4, '#3a2340');
+    lantern(g, x - w / 2 + 4, y + 12, 7, '#e74c3c', false);
+    lantern(g, x + w / 2 - 4, y + 12, 7, '#e74c3c', false); };
+  tier(96, 236, 118); tier(96, 186, 96); tier(96, 140, 74);
+  line(g, 96, 120, 96, 98, '#d9a441', 4); circ(g, 96, 94, 6, '#ffd66e');
+  windowPane(g, 82, 248, 28, 20, true);
+  windowPane(g, 82, 198, 28, 20, !v); // diff: middle window dark
+  windowPane(g, 84, 152, 24, 18, true);
+  // banner between poles (diff: spelling)
+  rect(g, 196, 150, 7, 118, '#4a2c3a'); rect(g, 478, 150, 7, 118, '#4a2c3a');
+  rr(g, 228, 158, 224, 40, 8); g.fillStyle = '#c0392b'; g.fill();
+  g.strokeStyle = '#ffd66e'; g.lineWidth = 2.4; g.stroke();
+  text(g, v ? 'LANTERN FESTIVEL' : 'LANTERN FESTIVAL', 340, 179, 19, '#ffe9bd');
+  lantern(g, 214, 172, 13, '#f39c3c'); lantern(g, 466, 172, 13, '#f39c3c');
+  // string lanterns
+  g.strokeStyle = 'rgba(255,233,189,.55)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(150, 214); g.quadraticCurveTo(340, 252, 530, 214); g.stroke();
+  const cols = ['#e74c3c', '#f6d365', '#27ae60', '#e77fa2', '#4d96ff'];
+  for (let i = 0; i < 9; i++) { const t = i / 8, x = 168 + t * 344;
+    const y = 222 + Math.sin(t * Math.PI) * 17;
+    lantern(g, x, y + 12, 10, i === 4 && v ? '#8e44ad' : cols[i % 5], false); } // diff: centre lantern
+  // river
+  rect(g, 0, 318, W, 102, grad(g, 0, 318, 0, H, [[0, '#7d3a63'], [1, '#2b1b4d']]));
+  for (let i = 0; i < 26; i++) { const x = R() * W, y = 330 + R() * 80;
+    line(g, x, y, x + 16 + R() * 26, y, 'rgba(255,205,150,.4)', 2.4); }
+  // arched bridge + crowd
+  g.fillStyle = '#4a2c3a'; g.beginPath();
+  g.moveTo(120, 330); g.quadraticCurveTo(340, 252, 560, 330); g.lineTo(560, 348);
+  g.quadraticCurveTo(340, 276, 120, 348); g.closePath(); g.fill();
+  g.strokeStyle = '#ffd66e'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(120, 330); g.quadraticCurveTo(340, 252, 560, 330); g.stroke();
+  for (let i = 0; i < 7; i++) { const t = 0.12 + i * 0.13, x = 120 + t * 440;
+    const y = 330 - Math.sin(t * Math.PI) * 52;
+    circ(g, x, y - 16, 7, '#2b1b2e'); rect(g, x - 6, y - 10, 12, 16, ['#c0392b', '#14635d', '#d9a441'][i % 3]); }
+  // dragon boat (diff: sail emblem + dragon eye)
+  g.fillStyle = '#8e3b2f'; g.beginPath();
+  g.moveTo(196, 378); g.quadraticCurveTo(300, 408, 408, 378); g.quadraticCurveTo(300, 392, 196, 378); g.fill();
+  rect(g, 294, 306, 7, 66, '#5a3d22');
+  tri(g, 301, 308, 301, 368, 356, 368, '#fdf3dc');
+  if (!v) { lantern(g, 326, 344, 15, '#e74c3c', false); }
+  else { circ(g, 326, 344, 15, '#14635d'); text(g, '福', 326, 345, 17, '#ffe9bd'); }
+  ell(g, 196, 366, 22, 13, '#27ae60'); tri(g, 182, 354, 172, 336, 192, 348, '#f6d365');
+  tri(g, 198, 352, 198, 334, 210, 348, '#e74c3c');
+  circ(g, 188, 362, 5, '#fff'); circ(g, 188, 362, v ? 1.4 : 2.8, '#222');
+  line(g, 176, 374, 158, 380, '#e74c3c', 4);
+  lantern(g, 412, 366, 11, '#f39c3c');
+  // floating lanterns (diff: one missing)
+  const float1 = (x, y, s) => { ell(g, x, y, 17 * s, 8 * s, '#f7c98b');
+    ell(g, x, y - 5 * s, 9 * s, 9 * s, '#ffd66e'); circ(g, x, y - 6 * s, 3.4 * s, '#ff9f43');
+    ell(g, x, y + 10 * s, 13 * s, 3.4 * s, 'rgba(255,214,110,.45)'); };
+  float1(96, 372, 1); float1(478, 392, 1.15); float1(150, 402, 0.8);
+  if (!v) float1(516, 352, 0.85);
+}
+
 // ============================ LEVEL TABLE ============================
 // diffs: centre + radius in logical coords, label shown when found.
 export const LEVELS = [
@@ -1003,5 +1277,48 @@ export const LEVELS = [
       { x: 246, y: 354, r: 26, label: 'A path lantern went out' },
       { x: 356, y: 350, r: 28, label: 'Astronomer swapped hat colour' },
       { x: 96, y: 200, r: 40, label: 'Saucer lights blink red now' },
+    ] },
+  { id: 'maple-station', name: '9 · Maple Station', sub: 'Last train to the hills', time: 160,
+    draw: drawStation, diffs: [
+      { x: 217, y: 120, r: 52, label: 'The sign is misspelled: STATOIN' },
+      { x: 140, y: 186, r: 28, label: 'Station clock tells another hour' },
+      { x: 512, y: 160, r: 30, label: 'Signal turned red' },
+      { x: 423, y: 291, r: 30, hit: 46, label: 'A carriage window went dark' },
+      { x: 119, y: 345, r: 28, label: 'The green suitcase is gone' },
+      { x: 452, y: 318, r: 34, label: 'Bench cat turned around' },
+      { x: 312, y: 250, r: 30, label: 'Day-trip price rose $5 → $8' },
+      { x: 240, y: 52, r: 30, label: 'A puff of chimney smoke faded' },
+    ] },
+  { id: 'aquarium', name: '10 · The Aquarium', sub: 'Coral, turtles & buried gold', time: 160,
+    draw: drawAquarium, diffs: [
+      { x: 150, y: 150, r: 44, label: 'Big fish stripes turned teal' },
+      { x: 316, y: 190, r: 46, label: 'Turtle lost its golden spots' },
+      { x: 356, y: 70, r: 34, label: 'A jellyfish drifted away' },
+      { x: 280, y: 366, r: 46, hit: 66, label: 'Treasure chest slammed shut' },
+      { x: 392, y: 404, r: 26, label: 'Pink starfish is missing' },
+      { x: 280, y: 270, r: 40, hit: 86, label: 'Bubble column stopped' },
+      { x: 112, y: 380, r: 38, label: 'Coral turned purple' },
+      { x: 280, y: 30, r: 52, label: 'Plaque now counts 9 species' },
+    ] },
+  { id: 'lakeside-camp', name: '11 · Lakeside Camp', sub: 'Campfire under a paper moon', time: 150,
+    draw: drawCamp, diffs: [
+      { x: 482, y: 62, r: 34, label: 'Crescent moon became full' },
+      { x: 238, y: 318, r: 40, hit: 84, label: 'Tent door zipped shut, light out' },
+      { x: 96, y: 152, r: 32, label: 'The owl fell asleep' },
+      { x: 420, y: 380, r: 52, label: 'Canoe painted red' },
+      { x: 349, y: 352, r: 32, label: 'Backpack turned blue' },
+      { x: 434, y: 218, r: 40, hit: 72, label: 'The deer lost its antlers' },
+      { x: 154, y: 346, r: 28, label: 'Marshmallow dropped in the fire' },
+      { x: 482, y: 380, r: 32, label: 'Moon reflection vanished' },
+    ] },
+  { id: 'lantern-festival', name: '12 · Lantern Festival', sub: 'Fireworks over the river', time: 150,
+    draw: drawFestival, diffs: [
+      { x: 392, y: 84, r: 54, hit: 64, label: 'Firework burst turned green' },
+      { x: 340, y: 179, r: 62, label: 'Banner misspelled: FESTIVEL' },
+      { x: 340, y: 251, r: 30, label: 'Centre string lantern turned purple' },
+      { x: 96, y: 208, r: 30, label: 'Pagoda window went dark' },
+      { x: 326, y: 344, r: 34, label: 'Sail lantern became a fortune mark' },
+      { x: 188, y: 362, r: 30, label: 'Dragon is squinting now' },
+      { x: 516, y: 352, r: 30, label: 'A floating lantern drifted off' },
     ] },
 ];

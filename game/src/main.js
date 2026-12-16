@@ -409,11 +409,11 @@ function stageShot(name) {
     save.levels[LEVELS[4].id] = { stars: 2, best: 1045, time: 96 };
     renderCover();
   } else if (name === 'play') {
-    startLevel(1);
+    startLevel(11);
     clearInterval(timerId);
-    [0, 2, 4].forEach((i) => { const d = LEVELS[1].diffs[i]; guess(d.x, d.y, 0); });
+    [0, 1, 4].forEach((i) => { const d = LEVELS[11].diffs[i]; guess(d.x, d.y, 0); });
     score = 340; combo = 3; timeLeft = 118; updateHud();
-    setStatus('<span class="good">✔ +120</span> Pinwheel lost two blades. 3 to go.');
+    setStatus('<span class="good">✔ +120</span> Sail lantern became a fortune mark. 4 to go.');
   } else if (name === 'hint') {
     startLevel(4);
     clearInterval(timerId);
@@ -427,11 +427,11 @@ function stageShot(name) {
     setStatus('💡 The lantern glow marks a difference — hurry, it fades!');
     updateHud();
   } else if (name === 'result') {
-    save.unlocked = 8;
-    LEVELS.forEach((l, i) => { save.levels[l.id] = { stars: [3, 3, 3, 2, 3, 2, 3, 3][i], best: 1150 + i * 47, time: 68 + i * 7 }; });
-    startLevel(7);
+    save.unlocked = 12;
+    LEVELS.forEach((l, i) => { save.levels[l.id] = { stars: [3, 3, 3, 2, 3, 2, 3, 3, 3, 2, 3, 3][i], best: 1150 + i * 47, time: 68 + i * 7 }; });
+    startLevel(11);
     clearInterval(timerId);
-    LEVELS[7].diffs.forEach((d) => { found.add(LEVELS[7].diffs.indexOf(d)); });
+    LEVELS[11].diffs.forEach((d) => { found.add(LEVELS[11].diffs.indexOf(d)); });
     score = 980; bestCombo = 9; mistakes = 0; hintsLeft = 2; hintsUsed = 1; timeLeft = 64;
     playing = true; endLevel(true);
     $('resultOverlay').classList.add('open');
