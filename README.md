@@ -1,8 +1,8 @@
 # twin-lanterns
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Drippinblood333/twin-lanterns/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Drippinblood333/twin-lanterns/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Drippinblood333/twin-lanterns-v2/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Drippinblood333/twin-lanterns-v2/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
 **Twin Lanterns** — a hand-drawn spot-the-difference game. Twelve canvas-painted scenes
 (a sunset tea house, a neon night market, a harbor, a garden, a snow village, a
